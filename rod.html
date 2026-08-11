@@ -1,0 +1,521 @@
+<title>Турецкий: нет рода и артиклей</title>
+<style>
+  :root{
+    --ice:#EDF2F8;
+    --ice-2:#F7FAFD;
+    --paper:#FFFFFF;
+    --navy:#1E3A63;
+    --navy-2:#47679A;
+    --navy-3:#8AA0BF;
+    --line:#DCE6F2;
+    --blue:#1D64F2;
+    --blue-deep:#0F4BC8;
+    --red:#E4342A;
+    --red-deep:#C4231A;
+    --gold:#F3D98C;
+    --cream:#F7E7BC;
+    --cream-2:#EFD79B;
+    --cream-edge:#DFC078;
+    --cream-ink:#5A4517;
+    --sh-s:0 2px 10px rgba(30,58,99,.07);
+    --sh-m:0 12px 34px rgba(30,58,99,.11);
+    --sh-l:0 26px 64px rgba(30,58,99,.18);
+    --disp:"Helvetica Neue Condensed","HelveticaNeue-CondensedBold","Arial Narrow","Roboto Condensed",-apple-system,system-ui,sans-serif;
+    --body:-apple-system,"SF Pro Text","Segoe UI",system-ui,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace;
+    --serif:Georgia,"Times New Roman",serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ice:#0B1524;--ice-2:#111F33;--paper:#14243B;--navy:#EAF1FB;--navy-2:#A9BFDD;--navy-3:#6F88AC;
+      --line:#22364F;--blue:#4C8BFF;--blue-deep:#2A6BE8;--red:#F0483D;--red-deep:#C4231A;
+      --gold:#F6E0A2;--cream:#F0DCAE;--cream-2:#E4CB93;--cream-edge:#BFA269;--cream-ink:#3B2B08;
+      --sh-s:0 2px 10px rgba(0,0,0,.45);--sh-m:0 12px 34px rgba(0,0,0,.5);--sh-l:0 26px 64px rgba(0,0,0,.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ice:#0B1524;--ice-2:#111F33;--paper:#14243B;--navy:#EAF1FB;--navy-2:#A9BFDD;--navy-3:#6F88AC;
+    --line:#22364F;--blue:#4C8BFF;--blue-deep:#2A6BE8;--red:#F0483D;--red-deep:#C4231A;
+    --gold:#F6E0A2;--cream:#F0DCAE;--cream-2:#E4CB93;--cream-edge:#BFA269;--cream-ink:#3B2B08;
+    --sh-s:0 2px 10px rgba(0,0,0,.45);--sh-m:0 12px 34px rgba(0,0,0,.5);--sh-l:0 26px 64px rgba(0,0,0,.6);
+  }
+  :root[data-theme="light"]{
+    --ice:#EDF2F8;--ice-2:#F7FAFD;--paper:#FFFFFF;--navy:#1E3A63;--navy-2:#47679A;--navy-3:#8AA0BF;
+    --line:#DCE6F2;--blue:#1D64F2;--blue-deep:#0F4BC8;--red:#E4342A;--red-deep:#C4231A;
+    --gold:#F3D98C;--cream:#F7E7BC;--cream-2:#EFD79B;--cream-edge:#DFC078;--cream-ink:#5A4517;
+    --sh-s:0 2px 10px rgba(30,58,99,.07);--sh-m:0 12px 34px rgba(30,58,99,.11);--sh-l:0 26px 64px rgba(30,58,99,.18);
+  }
+
+  *{box-sizing:border-box}
+  .snowpage{
+    font-family:var(--body);color:var(--navy-2);background:var(--ice);
+    line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative;padding-bottom:40px;
+    background-image:radial-gradient(120% 60% at 50% -10%,var(--ice-2) 0%,transparent 60%);
+  }
+
+  .w{position:relative;z-index:2;width:100%;max-width:560px;margin:0 auto;padding:0 18px}
+  @media (min-width:900px){ .w{max-width:860px;padding:0 32px} }
+
+  /* ── типографика ── */
+  h1,h2,h3,.disp{
+    font-family:var(--disp);font-stretch:condensed;font-weight:800;text-transform:uppercase;
+    color:var(--navy);margin:0;line-height:.94;letter-spacing:.005em;text-wrap:balance;
+  }
+  h1{font-size:clamp(42px,13vw,86px)}
+  h2{font-size:clamp(30px,8.6vw,54px)}
+  h3{font-size:clamp(20px,5.4vw,28px);line-height:1.02}
+  p{margin:0;font-size:clamp(15.5px,4.1vw,17px);color:var(--navy-2)}
+  .lead{font-size:clamp(16.5px,4.4vw,19px)}
+  strong,b{color:var(--navy);font-weight:700}
+  .blue{color:var(--blue)}
+  .tur{font-family:var(--mono);font-weight:700;color:var(--blue);letter-spacing:-.01em}
+
+  .kicker{display:block;font-family:var(--disp);font-stretch:condensed;font-weight:700;text-transform:uppercase;
+    font-size:12px;letter-spacing:.26em;color:var(--navy-3)}
+
+  /* ── секции и карточки ── */
+  .s{padding:46px 0 0}
+  .col{display:flex;flex-direction:column;gap:14px}
+  .col-l{display:flex;flex-direction:column;gap:26px}
+  .box{background:var(--paper);border-radius:28px;padding:24px 20px;box-shadow:var(--sh-m)}
+  @media (min-width:900px){ .box{padding:36px 34px} }
+
+  /* ── кнопка ── */
+  .cta{display:inline-flex;align-items:center;justify-content:center;gap:11px;border:0;cursor:pointer;
+    text-decoration:none;font-family:var(--disp);font-stretch:condensed;font-weight:800;text-transform:uppercase;
+    letter-spacing:.16em;font-size:14px;color:var(--cream-ink);padding:19px 28px;border-radius:20px;
+    background:linear-gradient(180deg,var(--cream),var(--cream-2));
+    box-shadow:0 6px 0 var(--cream-edge),0 16px 28px rgba(30,58,99,.16);
+    transition:transform .14s ease,box-shadow .14s ease}
+  .cta:active{transform:translateY(5px);box-shadow:0 1px 0 var(--cream-edge),0 8px 16px rgba(30,58,99,.14)}
+  .cta svg{width:17px;height:17px;fill:currentColor;flex:0 0 auto}
+  .cta.plain{background:var(--paper);color:var(--navy);box-shadow:0 6px 0 var(--line),0 16px 28px rgba(30,58,99,.12)}
+  .cta.plain:active{box-shadow:0 1px 0 var(--line),0 8px 16px rgba(30,58,99,.1)}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:16px}
+
+  /* ── снег ── */
+  .flake{position:absolute;z-index:1;opacity:.5;pointer-events:none;color:var(--blue)}
+  .flake svg{display:block;width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:5;stroke-linecap:round}
+  .f1{width:88px;height:88px;top:6%;right:-14px;opacity:.28;animation:spin 34s linear infinite}
+  .f2{width:52px;height:52px;top:34%;left:-10px;opacity:.22;animation:spin 26s linear infinite reverse}
+  .f3{width:120px;height:120px;bottom:12%;right:-30px;opacity:.16;animation:spin 44s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* ── вход ── */
+  .in{opacity:0;transform:translateY(18px);animation:up .66s cubic-bezier(.2,.75,.3,1) forwards;
+    animation-delay:calc(var(--s,0) * .1s + .05s)}
+  @keyframes up{to{opacity:1;transform:none}}
+  [data-r]{opacity:0;transform:translateY(26px)}
+  [data-r].on{opacity:1;transform:none;transition:opacity .6s ease,transform .72s cubic-bezier(.2,.75,.3,1);
+    transition-delay:calc(var(--i,0) * .1s)}
+
+  /* ── герой ── */
+  .hero{padding:30px 0 0}
+  .hero .col{gap:20px}
+  .hero h1 em{font-style:normal;color:var(--blue);display:block}
+  .heroword{background:var(--paper);border-radius:28px;box-shadow:var(--sh-l);padding:22px 20px;text-align:center;
+    display:flex;flex-direction:column;gap:12px;align-items:center}
+  .heroword .big{font-family:var(--mono);font-weight:700;font-size:clamp(46px,15vw,76px);color:var(--navy);
+    line-height:1;letter-spacing:-.03em}
+  .heroword .fan{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+  .heroword .fan span{font-size:13.5px;padding:7px 12px;border-radius:999px;background:var(--ice);
+    color:var(--navy-2);border:1px solid var(--line);opacity:0;transform:scale(.86);
+    animation:pop .42s cubic-bezier(.2,.9,.3,1.5) forwards;animation-delay:calc(var(--k) * .1s + .95s)}
+  @keyframes pop{to{opacity:1;transform:none}}
+  .heroword .cap{font-size:13px;color:var(--navy-3)}
+
+  /* ── красные карточки ── */
+  .pain{display:grid;gap:14px}
+  @media (min-width:760px){ .pain{grid-template-columns:1fr 1fr} }
+  .redcard{background:linear-gradient(150deg,var(--red),var(--red-deep));border-radius:26px;padding:24px 21px;
+    color:#fff;box-shadow:0 18px 40px rgba(196,35,26,.28);display:flex;flex-direction:column;gap:11px;
+    position:relative;overflow:hidden}
+  .redcard::after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-70px;top:-80px;
+    background:rgba(255,255,255,.09)}
+  .redcard h3{color:#fff;position:relative}
+  .redcard .num{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;
+    font-size:22px;color:var(--gold);display:block;letter-spacing:0;line-height:1;margin-bottom:2px}
+  .redcard p{color:rgba(255,255,255,.9);position:relative}
+  .redcard .say{font-family:var(--mono);font-weight:700;font-size:15px;color:#fff;background:rgba(0,0,0,.16);
+    border-radius:14px;padding:11px 13px;position:relative}
+
+  /* ── тумблеры ── */
+  .switches{display:flex;flex-direction:column;gap:12px}
+  .sw{display:flex;align-items:center;gap:14px}
+  .sw .track{flex:0 0 62px;height:34px;border-radius:999px;background:var(--red);position:relative;
+    box-shadow:inset 0 2px 6px rgba(0,0,0,.18);transition:background .45s ease}
+  .sw .knob{position:absolute;top:3px;left:31px;width:28px;height:28px;border-radius:50%;background:#fff;
+    box-shadow:0 2px 6px rgba(0,0,0,.28);display:grid;place-items:center;
+    transition:left .45s cubic-bezier(.5,-0.3,.3,1.4)}
+  .sw .knob svg{width:13px;height:13px;stroke:var(--red);fill:none;stroke-width:3.4;stroke-linecap:round;
+    transition:stroke .45s ease}
+  .sw.off .track{background:var(--navy-3)}
+  .sw.off .knob{left:3px}
+  .sw.off .knob svg{stroke:var(--navy-3)}
+  .sw .txt{flex:1 1 auto}
+  .sw .txt b{display:block;font-family:var(--disp);font-stretch:condensed;text-transform:uppercase;
+    font-size:19px;color:var(--navy);letter-spacing:.01em;line-height:1.05;transition:color .45s,opacity .45s}
+  .sw .txt small{font-size:13.5px;color:var(--navy-3)}
+  .sw.off .txt b{text-decoration:line-through;text-decoration-thickness:2px;color:var(--navy-3)}
+
+  /* ── конструктор kedi ── */
+  .lab{background:var(--paper);border-radius:28px;box-shadow:var(--sh-l);padding:22px 18px;overflow:hidden}
+  @media (min-width:900px){ .lab{padding:32px 30px} }
+  .row{margin-bottom:14px}
+  .row .rk{font-family:var(--disp);font-stretch:condensed;text-transform:uppercase;font-size:12px;
+    letter-spacing:.2em;color:var(--navy-3);margin-bottom:8px;display:block}
+  .opts{display:flex;flex-wrap:wrap;gap:7px}
+  .opt{cursor:pointer;border:1px solid var(--line);background:var(--ice-2);color:var(--navy-2);
+    font-family:var(--mono);font-weight:700;font-size:14px;padding:10px 14px;border-radius:999px;
+    transition:background .2s,color .2s,border-color .2s,transform .14s}
+  .opt:active{transform:scale(.94)}
+  .opt.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 8px 18px rgba(29,100,242,.3)}
+  .phrase{margin-top:20px;text-align:center;background:var(--ice-2);border:1px solid var(--line);
+    border-radius:22px;padding:20px 16px}
+  .phrase .p{font-family:var(--mono);font-weight:700;font-size:clamp(26px,8vw,40px);color:var(--navy);
+    line-height:1.1;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .phrase .p span{display:inline-block;animation:drop .4s cubic-bezier(.2,.9,.3,1.5) both}
+  .phrase .p .add{color:var(--blue)}
+  @keyframes drop{from{opacity:0;transform:translateY(-12px)}}
+  .phrase .ru{margin-top:10px;font-size:17px;color:var(--navy-2)}
+  .phrase .hint{margin-top:6px;font-size:13.5px;color:var(--navy-3)}
+
+  /* ── O geldi ── */
+  .o-demo{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+  .o-demo .src{font-family:var(--mono);font-weight:700;font-size:clamp(30px,9vw,46px);color:var(--navy)}
+  .o-demo .eq{color:var(--navy-3);font-size:22px;line-height:1}
+  .o-slot{height:34px;position:relative;width:100%}
+  .o-slot b{position:absolute;left:0;right:0;font-family:var(--disp);font-stretch:condensed;
+    text-transform:uppercase;font-size:24px;color:var(--blue);opacity:0;transform:translateY(10px);
+    transition:opacity .4s ease,transform .4s ease}
+  .o-slot b.on{opacity:1;transform:none}
+
+  /* ── три способа ── */
+  .ways{display:grid;gap:13px}
+  @media (min-width:760px){ .ways{grid-template-columns:repeat(3,1fr)} }
+  .way{background:var(--paper);border-radius:24px;padding:20px 18px;box-shadow:var(--sh-s);
+    display:flex;flex-direction:column;gap:8px;border-top:5px solid var(--blue)}
+  .way:nth-child(2){border-top-color:var(--red)}
+  .way:nth-child(3){border-top-color:var(--navy-3)}
+  .way .k{font-family:var(--mono);font-weight:700;font-size:22px;color:var(--navy)}
+  .way .n{font-size:14.5px;color:var(--navy-2)}
+  .way .ex{font-family:var(--mono);font-size:14.5px;color:var(--blue);font-weight:600}
+
+  /* ── синий блок ── */
+  .bluecard{background:linear-gradient(150deg,var(--blue),var(--blue-deep));border-radius:30px;padding:26px 21px;
+    color:#fff;box-shadow:0 22px 50px rgba(15,75,200,.32);position:relative;overflow:hidden}
+  .bluecard::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;left:-90px;bottom:-120px;
+    background:rgba(255,255,255,.08)}
+  .bluecard h2{color:#fff;position:relative}
+  .bluecard>p{color:rgba(255,255,255,.9);margin-top:12px;position:relative}
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:20px;position:relative}
+  .tile{background:#fff;border-radius:20px;padding:15px 15px;display:flex;flex-direction:column;gap:3px}
+  .tile .v{font-family:var(--disp);font-stretch:condensed;font-weight:800;font-size:34px;color:var(--navy);line-height:1}
+  .tile .l{font-size:13px;color:var(--navy-2);line-height:1.25}
+
+  /* ── финал ── */
+  .final{text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+  .sign{display:flex;align-items:center;justify-content:center;gap:12px;padding:34px 0 6px}
+  .sign::before,.sign::after{content:"";height:1px;width:36px;background:var(--line)}
+  .sign b{font-family:var(--disp);font-stretch:condensed;text-transform:uppercase;letter-spacing:.14em;
+    font-size:14px;color:var(--navy)}
+  .sign i{font-style:normal;font-family:var(--mono);font-size:13px;color:var(--navy-3)}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;
+      transition-duration:.001ms !important}
+    [data-r]{opacity:1;transform:none}
+    .heroword .fan span{opacity:1;transform:none}
+  }
+</style>
+
+<div class="snowpage">
+  <span class="flake f1" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 6v88M11 28l78 44M89 28L11 72M50 20l-11 10M50 20l11 10M50 80l-11-10M50 80l11-10M22 35l1 15M22 35l14-3M78 65l-1-15M78 65l-14 3M78 35l-14-3M78 35l-1 15M22 65l14 3M22 65l1-15"/></svg></span>
+  <span class="flake f2" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 6v88M11 28l78 44M89 28L11 72M50 22l-10 9M50 22l10 9M50 78l-10-9M50 78l10-9"/></svg></span>
+  <span class="flake f3" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 6v88M11 28l78 44M89 28L11 72M50 20l-11 10M50 20l11 10M50 80l-11-10M50 80l11-10M22 35l1 15M22 35l14-3M78 65l-1-15M78 65l-14 3"/></svg></span>
+
+  <!-- ═══ ГЕРОЙ ═══ -->
+  <header class="hero">
+    <div class="w col">
+      <span class="kicker in" style="--s:0">Турецкий · существительные · İsim</span>
+      <h1 class="in" style="--s:1">Почему нет<br><em>рода и артиклей</em></h1>
+      <p class="lead in" style="--s:2">Какой род у стула, у любви, у собаки? Турки вообще не парятся. Да похуй. У них нет родов.</p>
+
+      <div class="heroword in" style="--s:3">
+        <div class="big">kedi</div>
+        <div class="fan">
+          <span style="--k:0">кот</span><span style="--k:1">кошка</span><span style="--k:2">этот кот</span>
+          <span style="--k:3">какая-то кошка</span><span style="--k:4">кот вообще</span>
+        </div>
+        <div class="cap">Одно слово. Все случаи жизни.</div>
+      </div>
+
+      <p class="lead in" style="--s:4">Я долго не мог это уложить в голове. Сидишь, учишь язык, и ждёшь подвоха. Где артикль? Где мужской и женский? А его нет. И это, блять, кайф.</p>
+
+      <div class="in" style="--s:5">
+        <a class="cta" href="#net">
+          Показать, чего нет
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12l20-9-9 20-2-8-9-3z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══ КАК СТРАДАЮТ ДРУГИЕ ═══ -->
+  <section class="s">
+    <div class="w col-l">
+      <div data-r>
+        <span class="kicker">Для сравнения</span>
+        <h2 style="margin-top:10px">Как страдают<br>в других языках</h2>
+      </div>
+
+      <div class="pain">
+        <div class="redcard" data-r style="--i:0">
+          <h3><span class="num">первое</span>Русский:<br>зубри и плачь</h3>
+          <p>Стол это <b>он</b>. Кровать это <b>она</b>. Окно это <b>оно</b>. И мы это с детства зубрим, даже не задумываясь.</p>
+          <p>А иностранец, который учит русский, плачет. Почему стол он, а вилка она — объяснить невозможно. Просто так исторически сложилось, страдай.</p>
+        </div>
+        <div class="redcard" data-r style="--i:1">
+          <h3><span class="num">второе</span>Английский:<br>гадай с артиклем</h3>
+          <p>Родов почти нет, зато есть артикли. <b>The</b> и <b>a</b>. И ты постоянно гадаешь, какой воткнуть.</p>
+          <div class="say">a cat &nbsp;или&nbsp; the cat ?</div>
+          <p>И если ошибся, на тебя посмотрят как на того орангутана из зоопарка. С жалостью.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ ЧЕГО НЕТ ═══ -->
+  <section class="s" id="net">
+    <div class="w col-l">
+      <div data-r>
+        <span class="kicker">Главное на странице</span>
+        <h2 style="margin-top:10px">Турецкий:<br><span class="blue">нет ни-че-го</span></h2>
+        <p class="lead" style="margin-top:14px">Три переключателя, которые в турецком выключены с завода. Их нельзя включить, и это не баг.</p>
+      </div>
+
+      <div class="box" data-r>
+        <div class="switches" id="switches">
+          <div class="sw"><div class="track"><span class="knob"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6"/></svg></span></div>
+            <div class="txt"><b>Род</b><small>ни мужского, ни женского, ни среднего</small></div></div>
+          <div class="sw"><div class="track"><span class="knob"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6"/></svg></span></div>
+            <div class="txt"><b>Артикли</b><small>ни the, ни a — вообще ни одного</small></div></div>
+          <div class="sw"><div class="track"><span class="knob"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6"/></svg></span></div>
+            <div class="txt"><b>Согласование</b><small>прилагательное не подстраивается ни под что</small></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ ОДИН РОД НА ВСЕХ ═══ -->
+  <section class="s">
+    <div class="w col-l">
+      <div data-r>
+        <span class="kicker">Один род на всех</span>
+        <h2 style="margin-top:10px">Хочешь уточнить —<br>уточняй словом</h2>
+        <p class="lead" style="margin-top:14px">Слово <span class="tur">kedi</span> — это кот. И кошка. И этот кот. И какой-то кот. И кот вообще как явление. Хочешь сказать точнее — добавь <span class="tur">erkek</span> (мальчик) или <span class="tur">dişi</span> (девочка). Вот и весь твой род.</p>
+      </div>
+
+      <div class="lab" data-r>
+        <div class="row">
+          <span class="rk">Определённость</span>
+          <div class="opts" id="optA"></div>
+        </div>
+        <div class="row">
+          <span class="rk">Пол — если он вообще важен</span>
+          <div class="opts" id="optB"></div>
+        </div>
+        <div class="phrase">
+          <div class="p" id="phrase"></div>
+          <div class="ru" id="phraseRu"></div>
+          <div class="hint" id="phraseHint"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ ОДНО МЕСТОИМЕНИЕ ═══ -->
+  <section class="s">
+    <div class="w col-l">
+      <div data-r>
+        <span class="kicker">Одно местоимение на всех</span>
+        <h2 style="margin-top:10px">Один маленький <span class="blue">O</span><br>на всех</h2>
+      </div>
+
+      <div class="box" data-r>
+        <div class="o-demo">
+          <div class="src">O geldi.</div>
+          <div class="eq">↓</div>
+          <div class="o-slot" id="oslot">
+            <b class="on">он пришёл</b><b>она пришла</b><b>оно пришло</b>
+          </div>
+        </div>
+        <p style="margin-top:18px">Контекст сам разрулит. А если непонятно — переспросишь. За всю историю турецкого языка от этого ещё никто не умер.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ БЕЗ АРТИКЛЕЙ ═══ -->
+  <section class="s">
+    <div class="w col-l">
+      <div data-r>
+        <span class="kicker">Как обойтись без артиклей</span>
+        <h2 style="margin-top:10px">Смысл передаётся,<br>просто другими руками</h2>
+      </div>
+
+      <div class="ways">
+        <div class="way" data-r style="--i:0">
+          <div class="k">bu / şu</div>
+          <div class="n">Конкретный. Тот самый, на который показываешь пальцем.</div>
+          <div class="ex">bu kedi — этот кот</div>
+        </div>
+        <div class="way" data-r style="--i:1">
+          <div class="k">bir</div>
+          <div class="n">Какой-то. Вообще-то это «один», но работает как неопределённый артикль.</div>
+          <div class="ex">bir kedi — какой-то кот</div>
+        </div>
+        <div class="way" data-r style="--i:2">
+          <div class="k">ничего</div>
+          <div class="n">Голое слово. Кот как явление, как вид, как идея кота.</div>
+          <div class="ex">kedi — кот</div>
+        </div>
+      </div>
+
+      <p data-r style="text-align:center">И всё. Никаких <b>the</b>.</p>
+    </div>
+  </section>
+
+  <!-- ═══ ПОЧЕМУ КАЙФ ═══ -->
+  <section class="s">
+    <div class="w">
+      <div class="bluecard" data-r>
+        <span class="kicker" style="color:rgba(255,255,255,.75)">Почему это кайф</span>
+        <h2 style="margin-top:10px">Жить без родов —<br>это просто удобно</h2>
+        <p>Не надо запоминать, что вон та табуретка почему-то женского пола. Берёшь слово и лепишь его куда надо. Без согласований. Без танцев с бубном.</p>
+        <div class="tiles">
+          <div class="tile"><span class="v">0</span><span class="l">родов в языке</span></div>
+          <div class="tile"><span class="v">0</span><span class="l">артиклей</span></div>
+          <div class="tile"><span class="v">1</span><span class="l">местоимение на он, она и оно</span></div>
+          <div class="tile"><span class="v">6</span><span class="l">падежей — но это уже другая история</span></div>
+        </div>
+        <p style="margin-top:16px">Я когда это понял, аж выдохнул. После русского с его шестью падежами и тремя родами турецкий в этом месте — как глоток воздуха.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ МОРАЛЬ ═══ -->
+  <section class="s">
+    <div class="w">
+      <div class="box final" data-r>
+        <span class="kicker">Мораль</span>
+        <h2>Тут язык гладит<br>по голове</h2>
+        <p class="lead">Если боишься турецкого — не бойся хотя бы родов и артиклей. Их нет. Это одна из немногих тем, где язык не плюёт тебе в лицо на десять метров.</p>
+        <p class="lead"><b>Учи. Тут реально проще, чем кажется.</b></p>
+        <a class="cta plain" href="../">
+          Дальше — падежи и послелоги
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12l20-9-9 20-2-8-9-3z"/></svg>
+        </a>
+      </div>
+      <p class="sign"><b>Timur Akhmetov</b><i>2026</i></p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── появление блоков ── */
+  function showAll(){ document.querySelectorAll('[data-r]').forEach(function(e){ e.classList.add('on'); }); }
+  if(!('IntersectionObserver' in window) || reduce){
+    showAll();
+  } else {
+    var io = new IntersectionObserver(function(en){
+      en.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });
+    },{threshold:.15, rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('[data-r]').forEach(function(e){ io.observe(e); });
+    setTimeout(function(){
+      document.querySelectorAll('[data-r]').forEach(function(e){
+        var r=e.getBoundingClientRect();
+        if(r.top < window.innerHeight && r.bottom > 0) e.classList.add('on');
+      });
+    },1200);
+  }
+
+  /* ── тумблеры выключаются по очереди ── */
+  var sws = document.querySelectorAll('#switches .sw');
+  function flip(){
+    sws.forEach(function(s,i){ setTimeout(function(){ s.classList.add('off'); }, reduce?0:520*i+400); });
+  }
+  if(!('IntersectionObserver' in window) || reduce){ flip(); }
+  else {
+    var sio = new IntersectionObserver(function(en){
+      en.forEach(function(e){ if(e.isIntersecting){ flip(); sio.unobserve(e.target); } });
+    },{threshold:.5});
+    sio.observe(document.getElementById('switches'));
+  }
+
+  /* ── конструктор kedi ── */
+  var A = [
+    {k:'',    lbl:'—',   m:'кот',          f:'кошка',          hint:'Голое слово — кот вообще, как явление.'},
+    {k:'bir', lbl:'bir', m:'какой-то кот', f:'какая-то кошка', hint:'bir — это «один», но здесь работает как неопределённый артикль.'},
+    {k:'bu',  lbl:'bu',  m:'этот кот',     f:'эта кошка',      hint:'bu — тот, что рядом. Показываешь пальцем.'},
+    {k:'şu',  lbl:'şu',  m:'вон тот кот',  f:'вон та кошка',   hint:'şu — тот, что чуть дальше или о котором сейчас пойдёт речь.'}
+  ];
+  var B = [
+    {k:'',      lbl:'—',     form:'m', tail:'',         hint:''},
+    {k:'erkek', lbl:'erkek', form:'m', tail:' (самец)',  hint:'erkek — мальчик. Единственный способ указать пол.'},
+    {k:'dişi',  lbl:'dişi',  form:'f', tail:'',          hint:'dişi — девочка. Тоже просто слово, а не грамматика.'}
+  ];
+  var selA=0, selB=0;
+  var optA=document.getElementById('optA'), optB=document.getElementById('optB'),
+      ph=document.getElementById('phrase'), phRu=document.getElementById('phraseRu'),
+      phHint=document.getElementById('phraseHint');
+
+  function draw(){
+    var a=A[selA], b=B[selB], parts=[];
+    if(a.k) parts.push({t:a.k, add:true});
+    if(b.k) parts.push({t:b.k, add:true});
+    parts.push({t:'kedi', add:false});
+
+    ph.innerHTML='';
+    parts.forEach(function(p,i){
+      var s=document.createElement('span');
+      s.textContent=p.t;
+      if(p.add) s.className='add';
+      s.style.animationDelay=(reduce?0:i*90)+'ms';
+      ph.appendChild(s);
+    });
+
+    phRu.textContent = '≈ ' + a[b.form] + b.tail;
+    phHint.textContent = b.hint || a.hint;
+  }
+  function build(list, box, pick){
+    list.forEach(function(o,i){
+      var el=document.createElement('button');
+      el.type='button'; el.className='opt'+(i===0?' on':''); el.textContent=o.lbl;
+      el.addEventListener('click', function(){
+        box.querySelectorAll('.opt').forEach(function(x){ x.classList.remove('on'); });
+        el.classList.add('on'); pick(i); draw();
+      });
+      box.appendChild(el);
+    });
+  }
+  build(A, optA, function(i){ selA=i; });
+  build(B, optB, function(i){ selB=i; });
+  draw();
+
+  /* ── O geldi ── */
+  var slots=document.querySelectorAll('#oslot b'), oi=0;
+  if(!reduce){
+    setInterval(function(){
+      slots[oi].classList.remove('on');
+      oi=(oi+1)%slots.length;
+      slots[oi].classList.add('on');
+    }, 1900);
+  } else {
+    slots.forEach(function(s,i){ s.style.position='static'; s.classList.add('on'); });
+    document.getElementById('oslot').style.height='auto';
+  }
+})();
+</script>
